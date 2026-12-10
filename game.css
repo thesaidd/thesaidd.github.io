@@ -1318,3 +1318,155 @@ summary.slot-row::-webkit-details-marker {
 .world-screen .hud-item b {
     color: #fff;
 }
+
+/* ---------- Tulpar Adası: görevler, tarama, hedefler ---------- */
+
+.world-missions {
+    position: absolute;
+    left: 16px;
+    top: 84px;
+    z-index: 3;
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 10px 14px;
+    min-width: 168px;
+    list-style: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    background: rgba(6, 10, 20, 0.5);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-family: monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.world-missions li {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.world-missions li b {
+    font-variant-numeric: tabular-nums;
+}
+
+.world-missions li.is-done {
+    color: var(--green);
+}
+
+.world-missions li.is-done span::before {
+    content: "✓ ";
+}
+
+.world-scan {
+    position: absolute;
+    right: 100px;
+    bottom: 26px;
+    z-index: 3;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: rgba(6, 10, 20, 0.6);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font: 700 0.62rem var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: none;
+    transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.world-scan:active {
+    transform: scale(0.92);
+    border-color: var(--cyan);
+}
+
+.world-target {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 54px;
+    height: 54px;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.world-target::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #ff5a4d;
+    border-radius: 6px;
+    clip-path: polygon(0 0, 30% 0, 30% 8%, 8% 8%, 8% 30%, 0 30%, 0 0, 0 70%, 8% 70%, 8% 92%, 30% 92%, 30% 100%, 0 100%, 100% 100%, 70% 100%, 70% 92%, 92% 92%, 92% 70%, 100% 70%, 100% 100%, 100% 0, 100% 30%, 92% 30%, 92% 8%, 70% 8%, 70% 0);
+}
+
+.world-target::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    margin-top: 5px;
+    transform: translateX(-50%);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(6, 10, 20, 0.7);
+    color: #ff9a8a;
+    font: 700 0.58rem monospace;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.world-target.is-near::before {
+    animation: targetPulse 0.5s ease-in-out infinite alternate;
+}
+
+.world-target.is-locked::before {
+    border-color: var(--green);
+    box-shadow: 0 0 18px var(--green);
+}
+
+.world-target.is-locked::after {
+    color: var(--green);
+}
+
+@keyframes targetPulse {
+    from { transform: scale(1); }
+    to { transform: scale(0.82); }
+}
+
+@media (max-width: 820px) {
+    .world-missions {
+        left: auto;
+        right: 12px;
+        top: 66px;
+        min-width: 150px;
+        padding: 8px 10px;
+        font-size: 0.56rem;
+    }
+
+    .world-scan {
+        right: 96px;
+        bottom: max(24px, env(safe-area-inset-bottom));
+        width: 60px;
+        height: 60px;
+    }
+
+    .world-guide {
+        top: auto;
+        bottom: 118px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .world-target.is-near::before {
+        animation: none;
+    }
+}
