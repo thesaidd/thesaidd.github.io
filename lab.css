@@ -41,12 +41,14 @@
     cursor: pointer;
     backdrop-filter: blur(16px) saturate(150%);
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
-    transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+    transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease, scale 140ms ease-out;
 }
 
-.sound-fab:hover {
-    border-color: var(--green);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .sound-fab:hover {
+        border-color: var(--green);
+        transform: translateY(-2px);
+    }
 }
 
 .sound-fab.is-on {
@@ -242,12 +244,14 @@
     font-size: 0.74rem;
     font-weight: 700;
     cursor: pointer;
-    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, scale 140ms ease-out;
 }
 
-.lab-tool:hover {
-    border-color: var(--green);
-    color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+    .lab-tool:hover {
+        border-color: var(--green);
+        color: var(--text);
+    }
 }
 
 .lab-tool[aria-pressed="true"] {
@@ -324,7 +328,7 @@
     color: var(--muted);
     text-align: left;
     cursor: pointer;
-    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, scale 140ms ease-out;
 }
 
 .lab-tabs button span {
@@ -337,9 +341,11 @@
     font-size: 0.95rem;
 }
 
-.lab-tabs button:hover {
-    border-color: var(--line-strong);
-    color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+    .lab-tabs button:hover {
+        border-color: var(--line-strong);
+        color: var(--text);
+    }
 }
 
 .lab-tabs button[aria-pressed="true"] {

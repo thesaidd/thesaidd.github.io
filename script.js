@@ -376,6 +376,28 @@ function applyLanguage(language) {
     document.dispatchEvent(new CustomEvent("languagechange", { detail: { language } }));
 }
 
+/* Yayı ilerletir. damping 1 = sekmesiz, response = hedefe varma hızı (sn). */
+function springStep(position, velocity, goal, spring, seconds) {
+    const omega = (2 * Math.PI) / spring.response;
+    let remaining = Math.min(seconds, 0.064);
+    while (remaining > 0) {
+        const dt = Math.min(remaining, 0.002);
+        velocity += (-omega * omega * (position - goal) - 2 * spring.damping * omega * velocity) * dt;
+        position += velocity * dt;
+        remaining -= dt;
+    }
+    return [position, velocity];
+}
+
+/* Bırakma anındaki hız (birim/sn). Parmak durup beklediyse 0 döner. */
+function releaseSpeed(samples, time, windowMs = 100) {
+    const recent = samples.filter((sample) => time - sample.time <= windowMs);
+    if (recent.length < 2) return 0;
+    const first = recent[0];
+    const last = recent[recent.length - 1];
+    return last.time > first.time ? ((last.value - first.value) / (last.time - first.time)) * 1000 : 0;
+}
+
 /* Mobil menü: parmağı 1:1 izler, her an tutulup geri çevrilebilir.
    Tek doğruluk kaynağı y'dir: 0 = açık, -yükseklik = kapalı. */
 const mobileMenu = (() => {
@@ -385,7 +407,6 @@ const mobileMenu = (() => {
     const SPRING = { damping: 1, response: 0.35 };
     const FLICK = { damping: 0.8, response: 0.3 };
     const DRAG_THRESHOLD = 10;
-    const VELOCITY_WINDOW = 100;
 
     let open = false;
     let live = false;
@@ -447,16 +468,9 @@ const mobileMenu = (() => {
     };
 
     const frame = (now) => {
-        const omega = (2 * Math.PI) / spring.response;
         const goal = target();
-        let remaining = Math.min((now - lastFrame) / 1000, 0.064);
+        [y, velocity] = springStep(y, velocity, goal, spring, (now - lastFrame) / 1000);
         lastFrame = now;
-        while (remaining > 0) {
-            const dt = Math.min(remaining, 0.002);
-            velocity += (-omega * omega * (y - goal) - 2 * spring.damping * omega * velocity) * dt;
-            y += velocity * dt;
-            remaining -= dt;
-        }
         if (Math.abs(y - goal) < 0.5 && Math.abs(velocity) < 10) {
             rest();
             return;
@@ -518,26 +532,18 @@ const mobileMenu = (() => {
     const unband = (shown) => (shown * height) / (0.55 * (height - shown));
     const project = (speed) => (speed / 1000) * (0.998 / 0.002);
 
-    const releaseVelocity = (time) => {
-        const recent = drag.samples.filter((sample) => time - sample.time <= VELOCITY_WINDOW);
-        if (recent.length < 2) return 0;
-        const first = recent[0];
-        const last = recent[recent.length - 1];
-        return last.time > first.time ? ((last.y - first.y) / (last.time - first.time)) * 1000 : 0;
-    };
-
     const onDown = (event) => {
         suppressClick = false;
         if (drag || !live || !compact.matches || !event.isPrimary || event.button !== 0) return;
         if (event.currentTarget === navigation && scrolls()) return;
         const moving = raf !== 0;
         stop();
-        drag = { id: event.pointerId, layer: event.currentTarget, x: event.clientX, y: event.clientY, origin: 0, active: false, moving, velocity, samples: [{ time: event.timeStamp, y: event.clientY }] };
+        drag = { id: event.pointerId, layer: event.currentTarget, x: event.clientX, y: event.clientY, origin: 0, active: false, moving, velocity, samples: [{ time: event.timeStamp, value: event.clientY }] };
     };
 
     const onMove = (event) => {
         if (!drag || event.pointerId !== drag.id) return;
-        drag.samples.push({ time: event.timeStamp, y: event.clientY });
+        drag.samples.push({ time: event.timeStamp, value: event.clientY });
         if (drag.samples.length > 20) drag.samples.shift();
         if (!drag.active) {
             const dx = Math.abs(event.clientX - drag.x);
@@ -575,7 +581,7 @@ const mobileMenu = (() => {
             return;
         }
         const cancelled = event.type === "pointercancel";
-        velocity = cancelled ? 0 : releaseVelocity(event.timeStamp);
+        velocity = cancelled ? 0 : releaseSpeed(drag.samples, event.timeStamp);
         drag = null;
         setState(cancelled ? open : y + project(velocity) > -height / 2);
         if (!calm.matches) settle(Math.abs(velocity) > 100 ? FLICK : SPRING);
@@ -644,11 +650,17 @@ document.querySelectorAll(".bento-grid, .project-grid, .recognition-list, .timel
     });
 });
 
+// Giriş animasyonu bitince geçişini bırakır; yoksa kartların kendi tepkilerini geciktirir.
+function reveal(element) {
+    element.classList.add("is-visible");
+    window.setTimeout(() => element.classList.add("is-settled"), 1150);
+}
+
 if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
+                reveal(entry.target);
                 revealObserver.unobserve(entry.target);
             }
         });
@@ -656,7 +668,7 @@ if ("IntersectionObserver" in window) {
 
     document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 } else {
-    document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+    document.querySelectorAll(".reveal").forEach(reveal);
 }
 
 const sectionObserver = new IntersectionObserver((entries) => {
@@ -697,6 +709,73 @@ window.addEventListener("scroll", () => {
 
 updateScrollEffects();
 
+/* Filtre: kalan kartlar yeni yerine kayar, giden solar. Her tıklama kartların
+   o an ekranda göründüğü yerden başlar, bu yüzden art arda tıklamak sıçratmaz. */
+const projectGrid = document.querySelector(".project-grid");
+const filterAnimations = new Map();
+
+function filterProjects(filter) {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cards = [...document.querySelectorAll("[data-project]")];
+    const before = new Map();
+
+    cards.forEach((card) => {
+        if (card.classList.contains("is-filtered") && !card.classList.contains("is-leaving")) return;
+        const rect = card.getBoundingClientRect();
+        before.set(card, {
+            left: rect.left + (rect.width - card.offsetWidth) / 2,
+            top: rect.top + (rect.height - card.offsetHeight) / 2,
+            width: card.offsetWidth,
+            height: card.offsetHeight,
+            opacity: Number(getComputedStyle(card).opacity)
+        });
+    });
+
+    filterAnimations.forEach((animation) => animation.cancel());
+    filterAnimations.clear();
+
+    const gridBefore = projectGrid.getBoundingClientRect();
+    cards.forEach((card) => {
+        const hidden = filter !== "all" && !card.dataset.category.split(" ").includes(filter);
+        const old = before.get(card);
+        const leaving = hidden && Boolean(old);
+        card.classList.add("is-visible", "is-settled");
+        card.classList.toggle("is-filtered", hidden);
+        card.classList.toggle("is-leaving", leaving);
+        card.inert = hidden;
+        card.style.left = leaving ? `${old.left - gridBefore.left}px` : "";
+        card.style.top = leaving ? `${old.top - gridBefore.top}px` : "";
+        card.style.width = leaving ? `${old.width}px` : "";
+        card.style.height = leaving ? `${old.height}px` : "";
+    });
+
+    const after = new Map(cards.map((card) => [card, card.getBoundingClientRect()]));
+    cards.forEach((card) => {
+        const old = before.get(card);
+        const hidden = card.classList.contains("is-filtered");
+        if (hidden && !old) return;
+
+        const from = { opacity: old ? old.opacity : 0 };
+        const to = { opacity: hidden ? 0 : 1 };
+        let duration = 150;
+        if (!calm) {
+            const rect = after.get(card);
+            const dx = old && !hidden ? old.left - rect.left : 0;
+            const dy = old && !hidden ? old.top - rect.top : 0;
+            from.transform = `translate(${dx}px, ${dy}px) scale(${old ? 1 : 0.97})`;
+            to.transform = `translate(0px, 0px) scale(${hidden ? 0.97 : 1})`;
+            duration = hidden ? 150 : 300;
+        }
+        const animation = card.animate([from, to], { duration, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+        filterAnimations.set(card, animation);
+        animation.onfinish = () => {
+            filterAnimations.delete(card);
+            card.classList.remove("is-leaving");
+            ["left", "top", "width", "height"].forEach((name) => { card.style[name] = ""; });
+        };
+    });
+}
+
 document.querySelectorAll("[data-filter]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.classList.contains("active")));
     button.addEventListener("click", () => {
@@ -707,11 +786,7 @@ document.querySelectorAll("[data-filter]").forEach((button) => {
             item.setAttribute("aria-pressed", String(active));
         });
 
-        document.querySelectorAll("[data-project]").forEach((card) => {
-            const categories = card.dataset.category.split(" ");
-            card.classList.toggle("is-filtered", filter !== "all" && !categories.includes(filter));
-        });
-
+        filterProjects(filter);
         updateFilterStatus();
     });
 });
@@ -724,6 +799,64 @@ document.querySelectorAll(".spotlight-card").forEach((card) => {
     });
 });
 
+/* Fareyi sekmesiz bir yayla izler. Hedef her karede değişebilir, hız korunur;
+   CSS transition ise her harekette baştan başlayıp geride kalırdı. */
+function createFollower(render) {
+    const spring = { damping: 1, response: 0.18 };
+    const values = [0, 0];
+    const speeds = [0, 0];
+    let goals = [0, 0];
+    let raf = 0;
+    let last = 0;
+
+    const frame = (now) => {
+        let settled = true;
+        values.forEach((value, index) => {
+            const goal = goals[index];
+            [values[index], speeds[index]] = springStep(value, speeds[index], goal, spring, (now - last) / 1000);
+            if (Math.abs(values[index] - goal) > 0.001 || Math.abs(speeds[index]) > 0.01) settled = false;
+        });
+        last = now;
+        if (settled) {
+            goals.forEach((goal, index) => { values[index] = goal; speeds[index] = 0; });
+        }
+        render(values, settled && goals.every((goal) => goal === 0));
+        raf = settled ? 0 : requestAnimationFrame(frame);
+    };
+
+    return {
+        values,
+        to(x, y) {
+            goals = [x, y];
+            if (raf) return;
+            last = performance.now();
+            raf = requestAnimationFrame(frame);
+        }
+    };
+}
+
+/* Basılma tepkisi parmak değdiği anda gelir; kaydırma ya da 10 px'i aşan hareket iptal eder. */
+let pressed = null;
+
+function releasePress(event) {
+    if (!pressed || event.pointerId !== pressed.id) return;
+    pressed.element.classList.remove("is-pressed");
+    pressed = null;
+}
+
+document.addEventListener("pointerdown", (event) => {
+    const element = event.target.closest?.("a, button");
+    if (pressed || !element || event.button !== 0) return;
+    pressed = { id: event.pointerId, element, x: event.clientX, y: event.clientY };
+    element.classList.add("is-pressed");
+}, { passive: true });
+
+document.addEventListener("pointermove", (event) => {
+    if (pressed && Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) > 10) releasePress(event);
+}, { passive: true });
+
+["pointerup", "pointercancel"].forEach((name) => window.addEventListener(name, releasePress, { passive: true }));
+
 if (finePointer && !reduceMotion) {
     document.addEventListener("pointermove", (event) => {
         root.style.setProperty("--pointer-x", `${event.clientX}px`);
@@ -731,50 +864,49 @@ if (finePointer && !reduceMotion) {
     }, { passive: true });
 
     document.querySelectorAll("[data-project]").forEach((card) => {
+        const follow = createFollower(([x, y], resting) => {
+            card.style.transform = resting ? "" : `perspective(1200px) rotateX(${y * -3.5}deg) rotateY(${x * 3.5}deg)`;
+        });
         card.addEventListener("pointermove", (event) => {
+            if (!card.classList.contains("is-settled")) return;
             const rect = card.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-            card.style.setProperty("--tilt-x", `${y * -3.5}deg`);
-            card.style.setProperty("--tilt-y", `${x * 3.5}deg`);
+            follow.to((event.clientX - rect.left) / rect.width - 0.5, (event.clientY - rect.top) / rect.height - 0.5);
         });
-        card.addEventListener("pointerleave", () => {
-            card.style.setProperty("--tilt-x", "0deg");
-            card.style.setProperty("--tilt-y", "0deg");
-        });
+        card.addEventListener("pointerleave", () => follow.to(0, 0));
     });
 
     document.querySelectorAll(".magnetic").forEach((element) => {
+        const follow = createFollower(([x, y], resting) => {
+            element.style.transform = resting ? "" : `translate3d(${x}px, ${y}px, 0)`;
+        });
         element.addEventListener("pointermove", (event) => {
+            // Öğenin kendi kaymasını düş; yoksa hedef, hareketin kendisini kovalar.
             const rect = element.getBoundingClientRect();
-            const x = (event.clientX - rect.left - rect.width / 2) * 0.12;
-            const y = (event.clientY - rect.top - rect.height / 2) * 0.12;
-            element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            const [x, y] = follow.values;
+            follow.to(
+                (event.clientX - (rect.left - x) - rect.width / 2) * 0.12,
+                (event.clientY - (rect.top - y) - rect.height / 2) * 0.12
+            );
         });
-        element.addEventListener("pointerleave", () => {
-            element.style.transform = "translate3d(0, 0, 0)";
-        });
+        element.addEventListener("pointerleave", () => follow.to(0, 0));
     });
 
     const parallaxRoot = document.querySelector("[data-parallax-root]");
     const parallaxCard = document.querySelector("[data-parallax-card]");
     if (parallaxRoot && parallaxCard) {
+        const parallaxLayers = [...parallaxRoot.querySelectorAll("[data-parallax-layer]")];
+        const follow = createFollower(([x, y], resting) => {
+            parallaxCard.style.transform = resting ? "" : `rotateX(${y * -5}deg) rotateY(${x * 6}deg)`;
+            parallaxLayers.forEach((layer) => {
+                const depth = Number(layer.dataset.parallaxLayer);
+                layer.style.transform = resting ? "" : `translate3d(${x * depth * 15}px, ${y * depth * 15}px, 0)`;
+            });
+        });
         parallaxRoot.addEventListener("pointermove", (event) => {
             const rect = parallaxRoot.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width - 0.5;
-            const y = (event.clientY - rect.top) / rect.height - 0.5;
-            parallaxCard.style.transform = `rotateX(${y * -5}deg) rotateY(${x * 6}deg)`;
-            parallaxRoot.querySelectorAll("[data-parallax-layer]").forEach((layer) => {
-                const depth = Number(layer.dataset.parallaxLayer);
-                layer.style.transform = `translate3d(${x * depth * 15}px, ${y * depth * 15}px, ${depth * 5}px)`;
-            });
+            follow.to((event.clientX - rect.left) / rect.width - 0.5, (event.clientY - rect.top) / rect.height - 0.5);
         });
-        parallaxRoot.addEventListener("pointerleave", () => {
-            parallaxCard.style.transform = "rotateX(0deg) rotateY(0deg)";
-            parallaxRoot.querySelectorAll("[data-parallax-layer]").forEach((layer) => {
-                layer.style.transform = "translate3d(0, 0, 0)";
-            });
-        });
+        parallaxRoot.addEventListener("pointerleave", () => follow.to(0, 0));
     }
 }
 
