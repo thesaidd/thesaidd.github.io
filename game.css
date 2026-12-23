@@ -70,12 +70,14 @@
     color: var(--text);
     text-align: left;
     cursor: pointer;
-    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease, scale 140ms ease-out;
 }
 
-.arcade-tab:hover {
-    border-color: var(--line-strong);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .arcade-tab:hover {
+        border-color: var(--line-strong);
+        transform: translateY(-2px);
+    }
 }
 
 .arcade-tab[aria-selected="true"] {
@@ -261,9 +263,11 @@ body.game-open {
     transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
-.icon-btn:hover {
-    border-color: var(--green);
-    color: var(--green);
+@media (hover: hover) and (pointer: fine) {
+    .icon-btn:hover {
+        border-color: var(--green);
+        color: var(--green);
+    }
 }
 
 .icon-btn:active {
@@ -569,12 +573,14 @@ body.game-open {
     font-size: 0.96rem;
     text-align: left;
     cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease, scale 140ms ease-out;
 }
 
-.quiz-option:hover:not(:disabled) {
-    border-color: var(--green);
-    transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+    .quiz-option:hover:not(:disabled) {
+        border-color: var(--green);
+        transform: translateX(3px);
+    }
 }
 
 .quiz-option:disabled {
@@ -864,8 +870,10 @@ summary.slot-row::-webkit-details-marker {
     cursor: pointer;
 }
 
-.reset-link:hover {
-    color: var(--red);
+@media (hover: hover) and (pointer: fine) {
+    .reset-link:hover {
+        color: var(--red);
+    }
 }
 
 /* ---------- Responsive ---------- */

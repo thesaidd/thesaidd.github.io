@@ -965,7 +965,12 @@
 
         /* Sürükleyerek döndürme */
         canvas.addEventListener("pointerdown", (event) => {
-            state.drag = { id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType !== "mouse" };
+            if (state.drag) return;
+            state.drag = {
+                id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType !== "mouse",
+                samples: [{ time: event.timeStamp, value: event.clientX }]
+            };
+            state.spinVelocity = 0; // dönen modeli tutunca durur
             canvas.setPointerCapture?.(event.pointerId);
             viewer.classList.add("is-dragging");
             stage.invalidate(2500);
@@ -977,12 +982,16 @@
             state.drag.x = event.clientX;
             state.drag.y = event.clientY;
             state.yaw += dx * 0.0095;
-            state.spinVelocity = dx * 0.0095 * 60;
+            state.drag.samples.push({ time: event.timeStamp, value: event.clientX });
+            if (state.drag.samples.length > 20) state.drag.samples.shift();
             if (!state.drag.touch) state.pitch = clamp(state.pitch + dy * 0.006, -0.9, 0.9);
             stage.invalidate(2500);
         });
         const release = (event) => {
-            if (state.drag && event.pointerId === state.drag.id) state.drag = null;
+            if (!state.drag || event.pointerId !== state.drag.id) return;
+            const flung = event.type === "pointerup" && !reduce;
+            state.spinVelocity = flung ? clamp(releaseSpeed(state.drag.samples, event.timeStamp) * 0.0095, -14, 14) : 0;
+            state.drag = null;
             viewer.classList.remove("is-dragging");
         };
         canvas.addEventListener("pointerup", release);

@@ -271,10 +271,16 @@ a:focus-visible {
     font-weight: 600;
 }
 
-.site-nav a:hover,
 .site-nav a.active {
     background: var(--surface-raised);
     color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .site-nav a:hover {
+        background: var(--surface-raised);
+        color: var(--text);
+    }
 }
 
 .nav-actions {
@@ -499,7 +505,7 @@ a:focus-visible {
     border-radius: 999px;
     font-size: 0.77rem;
     font-weight: 700;
-    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, scale 140ms ease-out;
 }
 
 .button i,
@@ -520,9 +526,11 @@ a:focus-visible {
     background: var(--surface);
 }
 
-.button-ghost:hover {
-    border-color: var(--green);
-    color: var(--green);
+@media (hover: hover) and (pointer: fine) {
+    .button-ghost:hover {
+        border-color: var(--green);
+        color: var(--green);
+    }
 }
 
 .hero-disciplines {
@@ -560,7 +568,6 @@ a:focus-visible {
     background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
     box-shadow: var(--shadow);
     transform-style: preserve-3d;
-    transition: transform 140ms linear;
     backdrop-filter: blur(14px);
 }
 
@@ -679,7 +686,6 @@ a:focus-visible {
     background: var(--surface);
     box-shadow: 0 18px 50px rgba(0,0,0,.25);
     backdrop-filter: blur(20px);
-    transition: transform 140ms linear;
 }
 
 .floating-note span,
@@ -877,8 +883,10 @@ a:focus-visible {
     transition: border-color 200ms ease, transform 200ms ease;
 }
 
-.bento-card:hover {
-    border-color: var(--line-strong);
+@media (hover: hover) and (pointer: fine) {
+    .bento-card:hover {
+        border-color: var(--line-strong);
+    }
 }
 
 .focus-card {
@@ -1257,14 +1265,21 @@ a:focus-visible {
     cursor: pointer;
     font-size: 0.67rem;
     font-weight: 700;
-    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, scale 140ms ease-out;
 }
 
-.project-filters button:hover,
 .project-filters button.active {
     border-color: var(--green);
     background: var(--green);
     color: #07100d;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project-filters button:hover {
+        border-color: var(--green);
+        background: var(--green);
+        color: #07100d;
+    }
 }
 
 .project-toolbar > p {
@@ -1284,6 +1299,8 @@ a:focus-visible {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+    position: relative;
+    isolation: isolate;
 }
 
 .project-card {
@@ -1300,19 +1317,25 @@ a:focus-visible {
         radial-gradient(650px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), var(--spotlight-color), transparent 40%),
         var(--surface-solid);
     transform-style: preserve-3d;
-    transition: opacity 350ms ease, transform 260ms ease, border-color 220ms ease;
+    transition: border-color 220ms ease;
 }
 
-.js .project-card.reveal.is-visible {
-    transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-}
-
-.project-card:hover {
-    border-color: color-mix(in srgb, var(--project-color) 55%, var(--line));
+@media (hover: hover) and (pointer: fine) {
+    .project-card:hover {
+        border-color: color-mix(in srgb, var(--project-color) 55%, var(--line));
+    }
 }
 
 .project-card.is-filtered {
     display: none;
+}
+
+.project-card.is-filtered.is-leaving {
+    display: grid;
+    position: absolute;
+    z-index: -1;
+    margin: 0;
+    pointer-events: none;
 }
 
 .project-green { --project-color: var(--green); }
@@ -1422,8 +1445,10 @@ a:focus-visible {
     transition: color 180ms ease;
 }
 
-.project-link:hover {
-    color: var(--project-color);
+@media (hover: hover) and (pointer: fine) {
+    .project-link:hover {
+        color: var(--project-color);
+    }
 }
 
 .radar {
@@ -1672,12 +1697,16 @@ a:focus-visible {
     transition: width 280ms ease;
 }
 
-.recognition-item:hover {
-    padding-left: 18px;
+@media (hover: hover) and (pointer: fine) {
+    .recognition-item:hover {
+        padding-left: 18px;
+    }
 }
 
-.recognition-item:hover::before {
-    width: 100%;
+@media (hover: hover) and (pointer: fine) {
+    .recognition-item:hover::before {
+        width: 100%;
+    }
 }
 
 .recognition-year,
@@ -1842,6 +1871,9 @@ a:focus-visible {
 .js .reveal {
     opacity: 0;
     transform: translateY(34px);
+}
+
+.js .reveal:not(.is-settled) {
     transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1), transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-delay, 0ms);
 }
@@ -1992,16 +2024,20 @@ a:focus-visible {
         border: 0;
         border-radius: 0;
         background: var(--bg);
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(-12px);
-        transition: opacity 200ms ease, transform 200ms ease;
+        /* Üstteki gölge, menü aşağı esnediğinde açılan boşluğu doldurur. */
+        box-shadow: 0 -30vh 0 var(--bg), 0 1px 0 var(--line-strong);
+        visibility: hidden;
+        transform: translateY(-100%);
+        touch-action: pan-y;
+        overscroll-behavior: contain;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
     }
 
-    .site-nav.open {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
+    /* Konumu script.js içindeki yay sürer; burada transition olmamalı. */
+    .site-nav.is-live {
+        visibility: visible;
     }
 
     .site-nav a {
@@ -2042,13 +2078,35 @@ a:focus-visible {
         z-index: 3;
         left: 24px;
         bottom: 34px;
-        opacity: 0;
-        pointer-events: none;
+        visibility: hidden;
+        touch-action: none;
     }
 
-    .site-nav.open + .nav-actions {
-        opacity: 1;
-        pointer-events: auto;
+    .site-nav.is-live + .nav-actions {
+        visibility: visible;
+    }
+
+    /* Yatay telefon: linkler iki sütun, dil/tema üst satırda. Hepsi kaydırmadan sığdığı için
+       menü burada da sürüklenerek kapanır. */
+    @media (max-height: 560px) {
+        .site-nav {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-content: center;
+            gap: 4px 24px;
+            padding: 84px max(24px, env(safe-area-inset-right)) 16px max(24px, env(safe-area-inset-left));
+        }
+
+        .site-nav a b {
+            font-size: 2rem;
+            line-height: 1.3;
+        }
+
+        .nav-actions {
+            top: 18px;
+            bottom: auto;
+            left: max(24px, env(safe-area-inset-left));
+        }
     }
 
     .hero-shell {
@@ -2345,6 +2403,112 @@ a:focus-visible {
     }
 }
 
+/* ---------- Dokunma ---------- */
+
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+    touch-action: manipulation;
+}
+
+.brand,
+.menu-toggle,
+.theme-toggle,
+.language-picker button {
+    transition: scale 140ms ease-out;
+}
+
+.site-nav a,
+.project-link,
+.inline-arrow,
+.scroll-cue,
+.reset-link,
+.email-link,
+.social-links a,
+.footer-inner a {
+    transition: color 180ms ease, background-color 180ms ease, opacity 140ms ease-out;
+}
+
+/* Tepki parmak değer değmez gelir, bırakınca yumuşak döner. transform yerine scale:
+   mıknatıs efekti transform'u kullanıyor. .is-pressed'i script.js pointerdown'da ekler;
+   dokunmada :active'i tarayıcı geciktirebiliyor. */
+.button:is(:active, .is-pressed),
+.brand:is(:active, .is-pressed),
+.menu-toggle:is(:active, .is-pressed),
+.theme-toggle:is(:active, .is-pressed),
+.language-picker button:is(:active, .is-pressed),
+.project-filters button:is(:active, .is-pressed),
+.lab-tool:is(:active, .is-pressed),
+.sound-fab:is(:active, .is-pressed) {
+    scale: 0.95;
+    transition-duration: 60ms;
+}
+
+.lab-tabs button:is(:active, .is-pressed),
+.arcade-tab:is(:active, .is-pressed),
+.quiz-option:is(:active, .is-pressed):not(:disabled) {
+    scale: 0.98;
+    transition-duration: 60ms;
+}
+
+.site-nav a:is(:active, .is-pressed),
+.project-link:is(:active, .is-pressed),
+.inline-arrow:is(:active, .is-pressed),
+.scroll-cue:is(:active, .is-pressed),
+.reset-link:is(:active, .is-pressed),
+.email-link:is(:active, .is-pressed),
+.social-links a:is(:active, .is-pressed),
+.footer-inner a:is(:active, .is-pressed) {
+    opacity: 0.55;
+    transition-duration: 60ms;
+}
+
+@media (pointer: coarse) {
+    .brand,
+    .theme-toggle,
+    .icon-btn,
+    .language-picker button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .site-nav a,
+    .project-filters button,
+    button.lab-tool,
+    .project-link {
+        min-height: 44px;
+    }
+
+    .social-links a,
+    .footer-inner a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* min-height, dar ekrandaki dikey menüde satırların ezilmesine izin vermesin. */
+    .site-nav a {
+        flex-shrink: 0;
+    }
+
+    /* Görünüm aynı kalsın diye yalnızca dokunma alanı büyür. */
+    .inline-arrow,
+    .reset-link {
+        position: relative;
+    }
+
+    .inline-arrow::after,
+    .scroll-cue::after,
+    .reset-link::after {
+        content: "";
+        position: absolute;
+        inset: -14px 0;
+    }
+}
+
 @media (hover: none), (pointer: coarse) {
     .pointer-glow {
         display: none;
@@ -2365,5 +2529,61 @@ a:focus-visible {
     .signal-canvas,
     .pointer-glow {
         display: none;
+    }
+}
+
+/* Hareket kapanır ama tepki kaybolmaz: renk ve opaklık kısa bir solmayla değişir. */
+@media (prefers-reduced-motion: reduce) {
+    a,
+    button {
+        transition-property: opacity, color, background-color, border-color !important;
+        transition-duration: 120ms !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root,
+    [data-theme="light"] {
+        --surface: var(--surface-solid);
+        --header-bg: var(--bg);
+    }
+
+    *,
+    *::before,
+    *::after {
+        backdrop-filter: none !important;
+    }
+
+    html .portrait-card {
+        background: var(--surface-solid);
+    }
+
+    html .overlay {
+        background: color-mix(in srgb, var(--bg) 96%, transparent);
+    }
+
+    html .world-chip,
+    html .world-guide,
+    html .world-boost:not(.is-held),
+    html .world-scan,
+    html .world-missions,
+    html .world-screen .game-hud .hud-group {
+        background: #060a14;
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --muted: #c9ced9;
+        --line: rgba(255, 255, 255, 0.45);
+        --line-strong: rgba(255, 255, 255, 0.7);
+        --surface: var(--surface-solid);
+        --header-bg: var(--bg);
+    }
+
+    [data-theme="light"] {
+        --muted: #3a404b;
+        --line: rgba(16, 19, 26, 0.5);
+        --line-strong: rgba(16, 19, 26, 0.75);
     }
 }
