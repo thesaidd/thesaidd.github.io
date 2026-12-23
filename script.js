@@ -376,23 +376,251 @@ function applyLanguage(language) {
     document.dispatchEvent(new CustomEvent("languagechange", { detail: { language } }));
 }
 
-function closeMenu() {
-    navigation.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("menu-open");
-}
+/* Mobil menü: parmağı 1:1 izler, her an tutulup geri çevrilebilir.
+   Tek doğruluk kaynağı y'dir: 0 = açık, -yükseklik = kapalı. */
+const mobileMenu = (() => {
+    const compact = window.matchMedia("(max-width: 900px)");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const layers = [navigation, document.querySelector(".nav-actions")];
+    const SPRING = { damping: 1, response: 0.35 };
+    const FLICK = { damping: 0.8, response: 0.3 };
+    const DRAG_THRESHOLD = 10;
+    const VELOCITY_WINDOW = 100;
 
-menuButton.addEventListener("click", () => {
-    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    navigation.classList.toggle("open", !isOpen);
-    document.body.classList.toggle("menu-open", !isOpen);
-});
+    let open = false;
+    let live = false;
+    let y = 0;
+    let velocity = 0;
+    let height = 0;
+    let spring = SPRING;
+    let raf = 0;
+    let lastFrame = 0;
+    let fades = [];
+    let drag = null;
+    let suppressClick = false;
 
-navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    const target = () => (open ? 0 : -height);
+
+    const render = () => {
+        layers.forEach((layer) => { layer.style.transform = `translate3d(0, ${y}px, 0)`; });
+    };
+
+    // Kısa ekranda taşan menü yerel olarak kayar; sığıyorsa dikey hareket sürüklemenindir.
+    const scrolls = () => navigation.scrollHeight > navigation.clientHeight + 1;
+    const measure = () => {
+        height = navigation.offsetHeight;
+        navigation.style.touchAction = scrolls() ? "pan-y" : "none";
+    };
+
+    const show = () => {
+        measure();
+        if (live) return;
+        live = true;
+        y = -height;
+        velocity = 0;
+        navigation.classList.add("is-live");
+        render();
+    };
+
+    const stop = () => {
+        cancelAnimationFrame(raf);
+        raf = 0;
+    };
+
+    const clearFades = () => {
+        fades.forEach((fade) => fade.cancel());
+        fades = [];
+    };
+
+    const rest = () => {
+        stop();
+        velocity = 0;
+        y = target();
+        if (open) {
+            render();
+            return;
+        }
+        live = false;
+        navigation.classList.remove("is-live");
+        layers.forEach((layer) => { layer.style.transform = ""; });
+        clearFades();
+    };
+
+    const frame = (now) => {
+        const omega = (2 * Math.PI) / spring.response;
+        const goal = target();
+        let remaining = Math.min((now - lastFrame) / 1000, 0.064);
+        lastFrame = now;
+        while (remaining > 0) {
+            const dt = Math.min(remaining, 0.002);
+            velocity += (-omega * omega * (y - goal) - 2 * spring.damping * omega * velocity) * dt;
+            y += velocity * dt;
+            remaining -= dt;
+        }
+        if (Math.abs(y - goal) < 0.5 && Math.abs(velocity) < 10) {
+            rest();
+            return;
+        }
+        render();
+        raf = requestAnimationFrame(frame);
+    };
+
+    // Yay, o anki konum ve hızdan devam eder; hedef değişse de sıçrama olmaz.
+    const settle = (nextSpring) => {
+        spring = nextSpring;
+        if (raf) return;
+        lastFrame = performance.now();
+        raf = requestAnimationFrame(frame);
+    };
+
+    // Azaltılmış harekette kayma yerine, yine yarıda çevrilebilen kısa bir solma.
+    const fade = () => {
+        const from = layers.map((layer) => Number(getComputedStyle(layer).opacity));
+        clearFades();
+        const goal = open ? 1 : 0;
+        fades = layers.map((layer, index) => layer.animate(
+            { opacity: [from[index], goal] },
+            { duration: 150, easing: "ease-out", fill: "forwards" }
+        ));
+        fades[0].onfinish = rest;
+    };
+
+    const setState = (next) => {
+        open = next;
+        menuButton.setAttribute("aria-expanded", String(open));
+        navigation.classList.toggle("open", open);
+        document.body.classList.toggle("menu-open", open);
+        [...document.body.children].forEach((element) => {
+            if (element !== header && element.tagName !== "SCRIPT") element.inert = open;
+        });
+    };
+
+    const toggle = (next) => {
+        if (!compact.matches || next === open) return;
+        const wasHidden = !live;
+        drag = null;
+        if (next) show();
+        setState(next);
+        if (!calm.matches) {
+            settle(SPRING);
+            return;
+        }
+        stop();
+        if (open) {
+            y = 0;
+            render();
+            if (wasHidden) layers.forEach((layer) => fades.push(layer.animate({ opacity: [0, 0] }, { duration: 1, fill: "forwards" })));
+        }
+        fade();
+    };
+
+    const rubberband = (distance) => (distance * height * 0.55) / (height + 0.55 * distance);
+    const unband = (shown) => (shown * height) / (0.55 * (height - shown));
+    const project = (speed) => (speed / 1000) * (0.998 / 0.002);
+
+    const releaseVelocity = (time) => {
+        const recent = drag.samples.filter((sample) => time - sample.time <= VELOCITY_WINDOW);
+        if (recent.length < 2) return 0;
+        const first = recent[0];
+        const last = recent[recent.length - 1];
+        return last.time > first.time ? ((last.y - first.y) / (last.time - first.time)) * 1000 : 0;
+    };
+
+    const onDown = (event) => {
+        suppressClick = false;
+        if (drag || !live || !compact.matches || !event.isPrimary || event.button !== 0) return;
+        if (event.currentTarget === navigation && scrolls()) return;
+        const moving = raf !== 0;
+        stop();
+        drag = { id: event.pointerId, layer: event.currentTarget, x: event.clientX, y: event.clientY, origin: 0, active: false, moving, velocity, samples: [{ time: event.timeStamp, y: event.clientY }] };
+    };
+
+    const onMove = (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        drag.samples.push({ time: event.timeStamp, y: event.clientY });
+        if (drag.samples.length > 20) drag.samples.shift();
+        if (!drag.active) {
+            const dx = Math.abs(event.clientX - drag.x);
+            const dy = Math.abs(event.clientY - drag.y);
+            if (Math.max(dx, dy) < DRAG_THRESHOLD) return;
+            if (dx > dy) {
+                cancelDrag();
+                return;
+            }
+            drag.active = true;
+            drag.y = event.clientY;
+            drag.origin = y > 0 ? unband(y) : y;
+            suppressClick = true;
+            clearFades();
+            drag.layer.setPointerCapture(event.pointerId);
+        }
+        const raw = drag.origin + event.clientY - drag.y;
+        y = raw > 0 ? rubberband(raw) : Math.max(raw, -height);
+        render();
+    };
+
+    // Sürüklemeye dönüşmeyen dokunuş, yakalanan hareketi kaldığı yerden sürdürür.
+    function cancelDrag() {
+        const { moving, velocity: previous } = drag;
+        drag = null;
+        if (!moving) return;
+        velocity = previous;
+        settle(spring);
+    }
+
+    const onUp = (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        if (!drag.active) {
+            cancelDrag();
+            return;
+        }
+        const cancelled = event.type === "pointercancel";
+        velocity = cancelled ? 0 : releaseVelocity(event.timeStamp);
+        drag = null;
+        setState(cancelled ? open : y + project(velocity) > -height / 2);
+        if (!calm.matches) settle(Math.abs(velocity) > 100 ? FLICK : SPRING);
+        else if (open) settle(SPRING);
+        else fade();
+    };
+
+    layers.forEach((layer) => {
+        layer.addEventListener("pointerdown", onDown);
+        layer.addEventListener("dragstart", (event) => { if (compact.matches) event.preventDefault(); });
+        layer.addEventListener("click", (event) => {
+            if (!suppressClick) return;
+            suppressClick = false;
+            event.preventDefault();
+            event.stopPropagation();
+        }, true);
+    });
+
+    // Pencerede dinlenir: yakalama başlamadan öğeden çıkan fare de hareketi askıda bırakmaz.
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+
+    window.addEventListener("resize", () => {
+        if (!live) return;
+        if (!compact.matches) {
+            drag = null;
+            setState(false);
+            rest();
+            return;
+        }
+        measure();
+    }, { passive: true });
+
+    return { toggle, isOpen: () => open };
+})();
+
+menuButton.addEventListener("click", () => mobileMenu.toggle(!mobileMenu.isOpen()));
+
+navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => mobileMenu.toggle(false)));
 
 document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key !== "Escape" || !mobileMenu.isOpen()) return;
+    mobileMenu.toggle(false);
+    menuButton.focus();
 });
 
 languageButtons.forEach((button) => {

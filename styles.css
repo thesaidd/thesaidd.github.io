@@ -1992,16 +1992,20 @@ a:focus-visible {
         border: 0;
         border-radius: 0;
         background: var(--bg);
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(-12px);
-        transition: opacity 200ms ease, transform 200ms ease;
+        /* Üstteki gölge, menü aşağı esnediğinde açılan boşluğu doldurur. */
+        box-shadow: 0 -30vh 0 var(--bg), 0 1px 0 var(--line-strong);
+        visibility: hidden;
+        transform: translateY(-100%);
+        touch-action: pan-y;
+        overscroll-behavior: contain;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
     }
 
-    .site-nav.open {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
+    /* Konumu script.js içindeki yay sürer; burada transition olmamalı. */
+    .site-nav.is-live {
+        visibility: visible;
     }
 
     .site-nav a {
@@ -2042,13 +2046,12 @@ a:focus-visible {
         z-index: 3;
         left: 24px;
         bottom: 34px;
-        opacity: 0;
-        pointer-events: none;
+        visibility: hidden;
+        touch-action: none;
     }
 
-    .site-nav.open + .nav-actions {
-        opacity: 1;
-        pointer-events: auto;
+    .site-nav.is-live + .nav-actions {
+        visibility: visible;
     }
 
     .hero-shell {

@@ -28,7 +28,7 @@
     position: fixed;
     left: max(18px, env(safe-area-inset-left));
     bottom: max(18px, env(safe-area-inset-bottom));
-    z-index: 85;
+    z-index: 79; /* header'ın (80) altında: açık menü bu butonu örter */
     width: 52px;
     height: 52px;
     display: grid;
