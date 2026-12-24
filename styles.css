@@ -821,6 +821,16 @@ a:focus-visible {
     background: currentColor;
 }
 
+/* Büyük Ü/Ö noktaları üstteki etikete değmesin. */
+html[lang="de"] .section-heading .eyebrow {
+    margin-bottom: 28px;
+}
+
+.portrait-caption > span {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
 .section-aside {
     margin-bottom: 0;
     color: var(--muted);
@@ -1497,7 +1507,7 @@ a:focus-visible {
 }
 
 .bounding-box::before {
-    content: "TARGET / 0.94";
+    content: "HEDEF / 0,94";
     position: absolute;
     top: -20px;
     left: 0;
@@ -1505,6 +1515,10 @@ a:focus-visible {
     font-family: monospace;
     font-size: 0.52rem;
 }
+
+html[lang="en"] .bounding-box::before { content: "TARGET / 0.94"; }
+html[lang="de"] .bounding-box::before { content: "ZIEL / 0,94"; }
+html:not([lang="tr"]) .timeseries::before { content: "BASELINE / LSTM / GRU"; }
 
 .bounding-box i { position: absolute; width: 11px; height: 11px; border-color: var(--project-color); }
 .bounding-box i:nth-child(1) { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
@@ -1592,7 +1606,7 @@ a:focus-visible {
     align-items: end;
     justify-content: space-between;
 }
-.timeseries::before { content: "BASELINE / LSTM / GRU"; position: absolute; top: 0; left: 0; color: var(--muted); font-family: monospace; font-size: .5rem; letter-spacing: .08em; }
+.timeseries::before { content: "TEMEL / LSTM / GRU"; position: absolute; top: 0; left: 0; color: var(--muted); font-family: monospace; font-size: .5rem; letter-spacing: .08em; }
 .timeseries i { position: relative; width: 8px; border-radius: 999px; opacity: .75; }
 .timeseries i:nth-child(1) { height: 18%; }
 .timeseries i:nth-child(2) { height: 42%; }

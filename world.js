@@ -1209,7 +1209,7 @@ window.createOpenWorld = function createOpenWorld(kit) {
             this.scans += 1;
             this.score += 150;
             this.burst(tg.pos, 0xff6a5a);
-            this.popup(`uav ${(0.86 + Math.random() * 0.13).toFixed(2)} · +150`, "#ff9a8a");
+            this.popup(`${t("g_cls_uav")} ${formatNumber(0.86 + Math.random() * 0.13, 2)} · +150`, "#ff9a8a");
             sfx.good();
             this.syncHud();
         }
@@ -1391,7 +1391,7 @@ window.createOpenWorld = function createOpenWorld(kit) {
                 kit.save.best.lap = Math.round(time * 10) / 10;
                 persist();
             }
-            this.popup(`${t("g_lap_done")} ${time.toFixed(1)} s · +${bonus}`, "#78f0bd");
+            this.popup(`${t("g_lap_done")} ${formatNumber(time, 1)} ${t("unit_s")} · +${bonus}`, "#78f0bd");
             sfx.win();
             this.race = { active: false, step: 0, t: 0, sinceRing: 0 };
             this.paintRings();
@@ -1538,7 +1538,7 @@ window.createOpenWorld = function createOpenWorld(kit) {
                 ["g_world_visited", `${this.visited.filter(Boolean).length}/${STAGES}`, true],
                 ["g_stat_tools", `${this.collected.size}/${TOOLS.length}`, this.collected.size === TOOLS.length],
                 ["g_world_scans", `${Math.min(this.scans, SCAN_TOTAL)}/${SCAN_TOTAL}`, this.scans >= SCAN_TOTAL],
-                ["g_world_lap", kit.save.best.lap ? `${kit.save.best.lap.toFixed(1)} s` : "—", Boolean(kit.save.best.lap)]
+                ["g_world_lap", kit.save.best.lap ? () => `${formatNumber(kit.save.best.lap, 1)} ${t("unit_s")}` : "—", Boolean(kit.save.best.lap)]
             ];
             this.renderEnd();
             this.overlay("end");
@@ -1618,7 +1618,7 @@ window.createOpenWorld = function createOpenWorld(kit) {
             let label = "";
             if (this.race.active) {
                 aim = this.rings[this.race.step % RING_COUNT].center;
-                label = `${t("g_race_ring")} ${Math.min(this.race.step, RING_COUNT)}/${RING_COUNT} · ${this.race.t.toFixed(1)} s`;
+                label = `${t("g_race_ring")} ${Math.min(this.race.step, RING_COUNT)}/${RING_COUNT} · ${formatNumber(this.race.t, 1)} ${t("unit_s")}`;
             } else if (nearest >= 0) {
                 const lm = this.landmarks[nearest];
                 aim = new V3(lm.place.x, lm.y, lm.place.z);
