@@ -88,6 +88,20 @@ const translations = {
         view_github: "GitHub'da görüntüle",
         all_projects: "GitHub'daki tüm projeleri görüntüle",
         projects_hint: "Her proje, araştırma ile çalışan yazılım arasındaki mesafeyi kısaltan bir deney.",
+        nav_games: "Oyunlar",
+        games_label: "Oyun arşivi",
+        games_title: "Oyunlar",
+        games_desc: "Tarayıcıda doğrudan çalışan, kendi geliştirdiğim oyunlar. Yeni oyunlar tamamlandıkça bu arşiv büyüyecek.",
+        games_published: "oyun yayında",
+        games_play: "Oyna",
+        games_play_now: "Oyunu başlat",
+        game_1_type: "Araba yarışı",
+        game_1_desc: "İstanbul gecesinde neon ışıklı bir yarış. Rakiplere karşı turlar, drift ve zamana karşı sürüş; tamamı tarayıcıda gerçek zamanlı 3B olarak çalışıyor.",
+        games_soon_badge: "Yapım aşamasında",
+        games_soon_type: "Sıradaki",
+        games_soon_title: "Yeni oyun yolda",
+        games_soon_desc: "Üzerinde çalıştığım bir sonraki oyun burada yayına girecek. Fikirleriniz varsa iletişim bölümünden yazabilirsiniz.",
+        games_soon_cta: "Fikrini paylaş",
         toolbox_label: "Araç kutusu",
         recognition_label: "Seçili notlar",
         recognition_title: "Programlar ve katkılar",
@@ -191,6 +205,20 @@ const translations = {
         view_github: "View on GitHub",
         all_projects: "View all projects on GitHub",
         projects_hint: "Each project is an experiment in shortening the distance between research and working software.",
+        nav_games: "Games",
+        games_label: "Game archive",
+        games_title: "Games",
+        games_desc: "Games I build that run straight in the browser. This archive grows as new games ship.",
+        games_published: "game published",
+        games_play: "Play",
+        games_play_now: "Launch the game",
+        game_1_type: "Car racing",
+        game_1_desc: "A neon-lit race through an Istanbul night. Laps against rivals, drifting and time trials, all running as real-time 3D in the browser.",
+        games_soon_badge: "In development",
+        games_soon_type: "Up next",
+        games_soon_title: "A new game is on the way",
+        games_soon_desc: "The next game I am working on will be published here. If you have ideas, reach me through the contact section.",
+        games_soon_cta: "Share an idea",
         toolbox_label: "Toolbox",
         recognition_label: "Selected notes",
         recognition_title: "Programs and contributions",
@@ -294,6 +322,20 @@ const translations = {
         view_github: "Auf GitHub ansehen",
         all_projects: "Alle Projekte auf GitHub ansehen",
         projects_hint: "Jedes Projekt ist ein Versuch, den Weg von der Forschung zur funktionierenden Software zu verkürzen.",
+        nav_games: "Spiele",
+        games_label: "Spielearchiv",
+        games_title: "Spiele",
+        games_desc: "Selbst entwickelte Spiele, die direkt im Browser laufen. Dieses Archiv wächst mit jedem neuen Spiel.",
+        games_published: "Spiel veröffentlicht",
+        games_play: "Spielen",
+        games_play_now: "Spiel starten",
+        game_1_type: "Autorennen",
+        game_1_desc: "Ein neonbeleuchtetes Rennen durch die Istanbuler Nacht. Runden gegen Gegner, Driften und Zeitfahren – alles in Echtzeit-3D im Browser.",
+        games_soon_badge: "In Arbeit",
+        games_soon_type: "Als Nächstes",
+        games_soon_title: "Ein neues Spiel ist unterwegs",
+        games_soon_desc: "Das nächste Spiel, an dem ich arbeite, erscheint hier. Für Ideen erreichen Sie mich über den Kontaktbereich.",
+        games_soon_cta: "Idee teilen",
         toolbox_label: "Werkzeuge",
         recognition_label: "Ausgewählte Hinweise",
         recognition_title: "Programme und Beiträge",
@@ -1045,6 +1087,12 @@ document.querySelectorAll("[data-analytics]").forEach((element) => {
         }
     });
 });
+
+/* Yayındaki oyun sayısı kart listesinden gelir; yeni oyun eklemek için tek yapılacak kart eklemek. */
+const gamesCountElement = document.querySelector("[data-games-count]");
+if (gamesCountElement) {
+    gamesCountElement.textContent = String(document.querySelectorAll("[data-game-entry]").length).padStart(2, "0");
+}
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
 applyLanguage(currentLanguage);
