@@ -37,7 +37,7 @@
 
     <header class="site-header" id="top">
         <div class="shell nav-wrap">
-            <a class="brand magnetic" href="#top" aria-label="Yusuf Sait Sakoğlu ana sayfa">
+            <a class="brand magnetic" href="#top" aria-label="Yusuf Sait Sakoğlu ana sayfa" data-i18n-label="a11y_home">
                 <span>YS</span><i></i>
             </a>
 
@@ -46,7 +46,7 @@
                 <span class="sr-only" data-i18n="menu">Menüyü aç</span>
             </button>
 
-            <nav class="site-nav" id="site-nav" aria-label="Ana navigasyon">
+            <nav class="site-nav" id="site-nav" aria-label="Ana navigasyon" data-i18n-label="a11y_nav">
                 <a href="#play" data-section-link="play"><span>00</span><b data-i18n="nav_play">Oyun</b></a>
                 <a href="#about" data-section-link="about"><span>01</span><b data-i18n="nav_about">Hakkımda</b></a>
                 <a href="#experience" data-section-link="experience"><span>02</span><b data-i18n="nav_experience">Deneyim</b></a>
@@ -56,12 +56,12 @@
             </nav>
 
             <div class="nav-actions">
-                <div class="language-picker" aria-label="Dil seçimi">
+                <div class="language-picker" role="group" aria-label="Dil seçimi" data-i18n-label="a11y_lang">
                     <button type="button" data-language="tr" aria-pressed="true">TR</button>
                     <button type="button" data-language="en" aria-pressed="false">EN</button>
                     <button type="button" data-language="de" aria-pressed="false">DE</button>
                 </div>
-                <button class="theme-toggle magnetic" type="button" aria-label="Açık temayı aç" title="Tema">
+                <button class="theme-toggle magnetic" type="button" aria-label="Açık temayı aç" title="Tema" data-i18n-title="theme_title">
                     <span class="theme-icon" aria-hidden="true"></span>
                 </button>
             </div>
@@ -103,8 +103,8 @@
                         </a>
                     </div>
 
-                    <div class="hero-disciplines reveal" aria-label="Odak alanları">
-                        <span>AI / ML</span><span>Computer Vision</span><span>Autonomous Systems</span><span>Energy Tech</span>
+                    <div class="hero-disciplines reveal" role="group" aria-label="Odak alanları" data-i18n-label="a11y_focus">
+                        <span data-i18n="disc_ai">Yapay Zekâ / ML</span><span data-i18n="disc_cv">Bilgisayarlı Görü</span><span data-i18n="disc_auto">Otonom Sistemler</span><span data-i18n="disc_energy">Enerji Teknolojileri</span>
                     </div>
                 </div>
 
@@ -113,8 +113,8 @@
                     <div class="orbit orbit-two" aria-hidden="true"></div>
                     <div class="portrait-card" data-parallax-card>
                         <div class="portrait-topline">
-                            <span>PROFILE / 001</span>
-                            <span class="live-mark"><i></i> KAYSERİ</span>
+                            <span data-i18n="portrait_code">PROFİL / 001</span>
+                            <span class="live-mark"><i></i> <span data-i18n="portrait_city">KAYSERİ</span></span>
                         </div>
                         <div class="portrait-image">
                             <img src="portrait.webp" alt="Yusuf Sait Sakoğlu" width="1000" height="1250">
@@ -127,10 +127,10 @@
                     </div>
 
                     <div class="floating-note note-one" data-parallax-layer="1">
-                        <span>01</span><strong>ROS 2 · PX4</strong><small>AUTONOMY</small>
+                        <span>01</span><strong>ROS 2 · PX4</strong><small data-i18n="note_autonomy">OTONOMİ</small>
                     </div>
                     <div class="floating-note note-two" data-parallax-layer="2">
-                        <span>02</span><strong>ENERGY · ML</strong><small>FORECASTING</small>
+                        <span>02</span><strong data-i18n="note_energy">ENERJİ · ML</strong><small data-i18n="note_forecast">TAHMİN</small>
                     </div>
                 </div>
 
@@ -143,8 +143,8 @@
 
         <div class="kinetic-strip" aria-hidden="true">
             <div>
-                <span>ARTIFICIAL INTELLIGENCE</span><i>✦</i><span>AUTONOMOUS SYSTEMS</span><i>✦</i><span>ENERGY TECHNOLOGIES</span><i>✦</i><span>COMPUTER VISION</span><i>✦</i>
-                <span>ARTIFICIAL INTELLIGENCE</span><i>✦</i><span>AUTONOMOUS SYSTEMS</span><i>✦</i><span>ENERGY TECHNOLOGIES</span><i>✦</i><span>COMPUTER VISION</span><i>✦</i>
+                <span data-i18n="strip_ai">YAPAY ZEKÂ</span><i>✦</i><span data-i18n="strip_auto">OTONOM SİSTEMLER</span><i>✦</i><span data-i18n="strip_energy">ENERJİ TEKNOLOJİLERİ</span><i>✦</i><span data-i18n="strip_cv">BİLGİSAYARLI GÖRÜ</span><i>✦</i>
+                <span data-i18n="strip_ai">YAPAY ZEKÂ</span><i>✦</i><span data-i18n="strip_auto">OTONOM SİSTEMLER</span><i>✦</i><span data-i18n="strip_energy">ENERJİ TEKNOLOJİLERİ</span><i>✦</i><span data-i18n="strip_cv">BİLGİSAYARLI GÖRÜ</span><i>✦</i>
             </div>
         </div>
 
@@ -156,14 +156,14 @@
                         <p class="eyebrow" data-i18n="play_label">Oyun alanı</p>
                         <h2 id="play-title" data-i18n="play_title">Beni oynayarak tanı</h2>
                     </div>
-                    <p class="section-aside">PLAY → LEARN<br>3 GAMES · 6 STATIONS<br>1 PORTFOLIO</p>
+                    <p class="section-aside"><span data-i18n="aside_play_1">OYNA → ÖĞREN</span><br><span data-i18n="aside_play_2">3 OYUN · 6 İSTASYON</span><br><span data-i18n="aside_play_3">1 PORTFOLYO</span></p>
                 </div>
 
                 <p class="play-intro reveal" data-i18n="play_intro">CV okumak yerine oynayarak tanış: üç oyun, altı istasyon, tek bir portfolyo. Her oyun bana dair bir şey anlatıyor.</p>
 
                 <div class="arcade">
                     <div class="arcade-main">
-                        <div class="arcade-tabs" role="tablist" aria-label="Arcade">
+                        <div class="arcade-tabs" role="tablist" aria-label="Oyun seçimi" data-i18n-label="a11y_arcade">
                             <button class="arcade-tab" type="button" role="tab" id="tab-flight" aria-controls="panel-flight" aria-selected="true" data-game="flight">
                                 <span class="tab-no">01</span>
                                 <span class="tab-name" data-i18n="g_tab1_name">Tulpar Uçuşu</span>
@@ -231,7 +231,7 @@
                                 </div>
                                 <div class="overlay" data-overlay="crash" hidden>
                                     <div class="overlay-card">
-                                        <span class="overlay-kicker overlay-kicker-warn">SIGNAL LOST</span>
+                                        <span data-i18n="kick_lost" class="overlay-kicker overlay-kicker-warn">SİNYAL KESİLDİ</span>
                                         <h3 data-i18n="g_crash_title">Sinyal kesildi</h3>
                                         <p data-i18n="g_crash_desc">Kalkanların bitti. Son istasyondan devam ediyorsun.</p>
                                         <button class="button button-primary" type="button" data-action="retry"><span data-i18n="g_retry">Yeniden dene</span><i aria-hidden="true">↺</i></button>
@@ -239,7 +239,7 @@
                                 </div>
                                 <div class="overlay" data-overlay="end" hidden>
                                     <div class="overlay-card">
-                                        <span class="overlay-kicker">MISSION COMPLETE</span>
+                                        <span data-i18n="kick_mission" class="overlay-kicker">GÖREV TAMAMLANDI</span>
                                         <h3 data-i18n="g_finish_title">Yolculuk tamam</h3>
                                         <p data-i18n="g_finish_desc">Altı istasyonu da geçtin. Profil dosyam eksiksiz.</p>
                                         <dl class="end-stats" data-end-stats></dl>
@@ -273,7 +273,7 @@
                                     <svg viewBox="0 0 24 24" data-world-arrow><path d="M12 3l6 14-6-3-6 3z"/></svg>
                                     <span data-world-target></span>
                                 </div>
-                                <ul class="world-missions" aria-label="Missions">
+                                <ul class="world-missions" aria-label="Görevler" data-i18n-label="a11y_missions">
                                     <li data-mission="stations"><span data-i18n="g_m_stations">İstasyonlar</span><b>0/6</b></li>
                                     <li data-mission="tools"><span data-i18n="g_m_tools">Araçlar</span><b>0/12</b></li>
                                     <li data-mission="rings"><span data-i18n="g_m_rings">Halka yarışı</span><b>0/12</b></li>
@@ -315,7 +315,7 @@
                                 </div>
                                 <div class="overlay" data-overlay="end" hidden>
                                     <div class="overlay-card">
-                                        <span class="overlay-kicker">ISLAND EXPLORED</span>
+                                        <span data-i18n="kick_island" class="overlay-kicker">KEŞİF TAMAMLANDI</span>
                                         <h3 data-i18n="g_world_finish_title">Ada keşfedildi</h3>
                                         <p data-i18n="g_world_finish_desc">Altı istasyonu da buldun. Profil dosyam eksiksiz; istersen serbest uçuşa devam edebilirsin.</p>
                                         <dl class="end-stats" data-end-stats></dl>
@@ -369,7 +369,7 @@
                                 </div>
                                 <div class="overlay" data-overlay="end" hidden>
                                     <div class="overlay-card">
-                                        <span class="overlay-kicker">TIME'S UP</span>
+                                        <span data-i18n="kick_time" class="overlay-kicker">OYUN BİTTİ</span>
                                         <h3 data-i18n="g_detect_end_title">Süre doldu</h3>
                                         <p data-end-text></p>
                                         <dl class="end-stats" data-end-stats></dl>
@@ -418,7 +418,7 @@
                         </div>
                     </div>
 
-                    <aside class="arcade-side" aria-label="Progress">
+                    <aside class="arcade-side" aria-label="İlerleme" data-i18n-label="a11y_progress">
                         <section class="side-card progress-card" data-progress-card>
                             <div class="progress-ring" data-progress-ring style="--p: 0%"><b data-progress-value>0%</b></div>
                             <div>
@@ -451,14 +451,14 @@
                         <p class="eyebrow" data-i18n="lab_label">Etkileşimli modeller</p>
                         <h2 id="lab-title" data-i18n="lab_title">3D Laboratuvar</h2>
                     </div>
-                    <p class="section-aside">DRAG · ROTATE<br>EXPLODE · TRAIN<br>WEBGL</p>
+                    <p class="section-aside"><span data-i18n="aside_lab_1">SÜRÜKLE · DÖNDÜR</span><br><span data-i18n="aside_lab_2">PARÇALA · EĞİT</span><br><span data-i18n="aside_lab_3">WEBGL</span></p>
                 </div>
 
                 <p class="play-intro reveal" data-i18n="lab_intro">Sürükleyerek döndür. İHA'yı parçalarına ayır, dünyada Kayseri'yi bul, sinir ağını eğit.</p>
 
                 <div class="lab">
                     <div class="lab-viewer" data-lab data-mode="uav">
-                        <canvas class="lab-canvas" role="img" aria-label="3D model"></canvas>
+                        <canvas class="lab-canvas" role="img" aria-label="3B model" data-i18n-label="a11y_model"></canvas>
                         <div class="lab-labels" aria-hidden="true"></div>
                         <div class="lab-tools" role="group" data-lab-tools></div>
                         <p class="lab-hint"><span class="hint-desktop" data-i18n="lab_hint">Sürükle: döndür</span><span class="hint-touch" data-i18n="lab_hint_touch">Yatay sürükle: döndür</span></p>
@@ -466,7 +466,7 @@
                     </div>
 
                     <aside class="lab-info">
-                        <div class="lab-tabs" role="group" aria-label="3D models">
+                        <div class="lab-tabs" role="group" aria-label="3B modeller" data-i18n-label="a11y_models">
                             <button type="button" data-lab-mode="uav" aria-pressed="true"><span>01</span><b data-i18n="lab_tab_uav">Tulpar İHA</b></button>
                             <button type="button" data-lab-mode="globe" aria-pressed="false"><span>02</span><b data-i18n="lab_tab_globe">Dünya</b></button>
                             <button type="button" data-lab-mode="net" aria-pressed="false"><span>03</span><b data-i18n="lab_tab_net">Sinir ağı</b></button>
@@ -488,7 +488,7 @@
                         <p class="eyebrow" data-i18n="about_label">Kısaca</p>
                         <h2 data-i18n="about_title">Hakkımda</h2>
                     </div>
-                    <p class="section-aside">BUILDING SYSTEMS<br>THAT PERCEIVE,<br>LEARN &amp; MOVE.</p>
+                    <p class="section-aside"><span data-i18n="aside_about_1">ALGILAYAN,</span><br><span data-i18n="aside_about_2">ÖĞRENEN VE</span><br><span data-i18n="aside_about_3">HAREKET EDEN SİSTEMLER.</span></p>
                 </div>
 
                 <div class="about-layout">
@@ -502,34 +502,34 @@
                     <div class="bento-grid">
                         <article class="bento-card focus-card card-green reveal spotlight-card">
                             <div class="card-orb" aria-hidden="true"></div>
-                            <span class="bento-index">01 / FOCUS</span>
+                            <span data-i18n="bento_focus_1" class="bento-index">01 / ODAK</span>
                             <h3 data-i18n="focus_1_title">Otonom sistemler</h3>
                             <p data-i18n="focus_1_desc">ROS 2, PX4 ve Gazebo ile algılama, takip ve uçuş senaryoları.</p>
                             <div class="signal-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                         </article>
 
                         <article class="bento-card metric-card reveal spotlight-card">
-                            <span class="bento-index">SELECTED WORK</span>
+                            <span data-i18n="bento_work" class="bento-index">SEÇKİ</span>
                             <strong data-count="8">08</strong>
                             <p data-i18n="metric_projects">Seçili proje</p>
                         </article>
 
                         <article class="bento-card focus-card card-violet reveal spotlight-card">
-                            <span class="bento-index">02 / FOCUS</span>
+                            <span data-i18n="bento_focus_2" class="bento-index">02 / ODAK</span>
                             <h3 data-i18n="focus_2_title">Bilgisayarlı görü ve yapay zekâ</h3>
                             <p data-i18n="focus_2_desc">Gerçek zamanlı nesne tespiti, takip ve veri füzyonu.</p>
                             <div class="vision-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                         </article>
 
                         <article class="bento-card metric-card metric-wide reveal spotlight-card">
-                            <span class="bento-index">LANGUAGE SYSTEM</span>
+                            <span data-i18n="bento_lang" class="bento-index">DİL SİSTEMİ</span>
                             <strong data-count="3">03</strong>
                             <p data-i18n="metric_languages">Dil desteği</p>
                             <div class="language-bars" aria-hidden="true"><i></i><i></i><i></i></div>
                         </article>
 
                         <article class="bento-card focus-card card-orange reveal spotlight-card">
-                            <span class="bento-index">03 / FOCUS</span>
+                            <span data-i18n="bento_focus_3" class="bento-index">03 / ODAK</span>
                             <h3 data-i18n="focus_3_title">Yazılım geliştirme</h3>
                             <p data-i18n="focus_3_desc">Web, mobil ve servis katmanlarında uçtan uca ürün geliştirme.</p>
                             <div class="code-rain" aria-hidden="true"><span>01</span><span>10</span><span>11</span><span>00</span><span>10</span></div>
@@ -547,7 +547,7 @@
                         <p class="eyebrow" data-i18n="experience_label">Yolculuk</p>
                         <h2 data-i18n="experience_title">Deneyim ve eğitim</h2>
                     </div>
-                    <p class="section-aside">FIELD NOTES<br>RESEARCH LOG<br>2021 — NOW</p>
+                    <p class="section-aside"><span data-i18n="aside_experience_1">SAHA NOTLARI</span><br><span data-i18n="aside_experience_2">ARAŞTIRMA GÜNLÜĞÜ</span><br><span data-i18n="aside_experience_3">2021 — BUGÜN</span></p>
                 </div>
 
                 <div class="experience-grid">
@@ -600,11 +600,11 @@
                         <p class="eyebrow" data-i18n="projects_label">Seçki</p>
                         <h2 data-i18n="projects_title">Çalışmalar</h2>
                     </div>
-                    <p class="section-aside">SELECTED BUILDS<br>RESEARCH + CODE<br>OPEN SOURCE</p>
+                    <p class="section-aside"><span data-i18n="aside_projects_1">SEÇİLİ PROJELER</span><br><span data-i18n="aside_projects_2">ARAŞTIRMA + KOD</span><br><span data-i18n="aside_projects_3">AÇIK KAYNAK</span></p>
                 </div>
 
                 <div class="project-toolbar reveal">
-                    <div class="project-filters" role="group" aria-label="Proje filtreleri">
+                    <div class="project-filters" role="group" aria-label="Proje filtreleri" data-i18n-label="a11y_filters">
                         <button type="button" class="active" data-filter="all" data-i18n="filter_all">Tümü</button>
                         <button type="button" data-filter="energy" data-i18n="filter_energy">Enerji</button>
                         <button type="button" data-filter="autonomy" data-i18n="filter_autonomy">Otonomi</button>
@@ -617,7 +617,7 @@
 
                 <div class="project-grid">
                     <article class="project-card reveal spotlight-card project-green" data-category="autonomy ai" data-project>
-                        <div class="project-visual"><span>01</span><div class="radar" aria-hidden="true"><i></i><i></i><i></i></div><b>UAV / TRACK</b></div>
+                        <div class="project-visual"><span>01</span><div class="radar" aria-hidden="true"><i></i><i></i><i></i></div><b data-i18n="visual_1">İHA / TAKİP</b></div>
                         <div class="project-body"><div class="project-topline"><span data-i18n="project_research">Araştırma projesi</span><span>PY · CV · GNSS</span></div><h3 data-i18n="project_1_title">Sabit Kanatlı İHA Takip Sistemi</h3><p data-i18n="project_1_desc">GNSS ve görüntü işleme verilerini birleştirerek gerçek zamanlı tespit, takip ve konum tahmini yapan TÜBİTAK 2209-A projesi.</p><ul class="tag-list"><li>Python</li><li>OpenCV</li><li>YOLO</li><li>GNSS</li></ul><a class="project-link magnetic" href="https://github.com/thesaidd/Tubitak-iha-simulasyon" target="_blank" rel="noopener" data-analytics="project"><span data-i18n="view_github">GitHub'da görüntüle</span><i>↗</i></a></div>
                     </article>
 
@@ -627,33 +627,33 @@
                     </article>
 
                     <article class="project-card reveal spotlight-card project-blue" data-category="ai" data-project>
-                        <div class="project-visual"><span>03</span><div class="bounding-box" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>DETECT / RE-ID</b></div>
-                        <div class="project-body"><div class="project-topline"><span data-i18n="project_personal">Kişisel proje</span><span>RT-DETR · RE-ID</span></div><h3 data-i18n="project_3_title">RT-DETR ile Nesne Tespiti ve Re-ID</h3><p data-i18n="project_3_desc">Video analitiği için RT-DETR tabanlı gerçek zamanlı nesne tespiti ve yeniden kimliklendirme deneyi.</p><ul class="tag-list"><li>Python</li><li>RT-DETR</li><li>Deep Learning</li></ul><a class="project-link magnetic" href="https://github.com/thesaidd/RT-DETR-object-detection-with-RE-ID" target="_blank" rel="noopener" data-analytics="project"><span data-i18n="view_github">GitHub'da görüntüle</span><i>↗</i></a></div>
+                        <div class="project-visual"><span>03</span><div class="bounding-box" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b data-i18n="visual_3">TESPİT / RE-ID</b></div>
+                        <div class="project-body"><div class="project-topline"><span data-i18n="project_personal">Kişisel proje</span><span>RT-DETR · RE-ID</span></div><h3 data-i18n="project_3_title">RT-DETR ile Nesne Tespiti ve Re-ID</h3><p data-i18n="project_3_desc">Video analitiği için RT-DETR tabanlı gerçek zamanlı nesne tespiti ve yeniden kimliklendirme deneyi.</p><ul class="tag-list"><li>Python</li><li>RT-DETR</li><li data-i18n="tag_dl">Derin Öğrenme</li></ul><a class="project-link magnetic" href="https://github.com/thesaidd/RT-DETR-object-detection-with-RE-ID" target="_blank" rel="noopener" data-analytics="project"><span data-i18n="view_github">GitHub'da görüntüle</span><i>↗</i></a></div>
                     </article>
 
                     <article class="project-card reveal spotlight-card project-orange" data-category="ai software" data-project>
-                        <div class="project-visual"><span>04</span><div class="document-stack" aria-hidden="true"><i></i><i></i><i></i></div><b>AI / RESUME</b></div>
+                        <div class="project-visual"><span>04</span><div class="document-stack" aria-hidden="true"><i></i><i></i><i></i></div><b data-i18n="visual_4">YZ / ÖZGEÇMİŞ</b></div>
                         <div class="project-body"><div class="project-topline"><span data-i18n="project_personal">Kişisel proje</span><span>API · NLP · PDF</span></div><h3 data-i18n="project_4_title">Akıllı CV Sistemi</h3><p data-i18n="project_4_desc">CV analizi, iş eşleştirme ve PDF işleme adımlarını tek akışta birleştiren yapay zekâ destekli web uygulaması.</p><ul class="tag-list"><li>FastAPI</li><li>React</li><li>NLP</li><li>Docker</li></ul><a class="project-link magnetic" href="https://github.com/thesaidd/ak-ll-cv-sistemi-DEMO-" target="_blank" rel="noopener" data-analytics="project"><span data-i18n="view_github">GitHub'da görüntüle</span><i>↗</i></a></div>
                     </article>
 
                     <article class="project-card reveal spotlight-card project-yellow featured-project" data-category="energy software" data-project>
-                        <div class="project-visual"><span>05</span><div class="energy-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><b>ENERGY / PRODUCT</b></div>
+                        <div class="project-visual"><span>05</span><div class="energy-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><b data-i18n="visual_5">ENERJİ / ÜRÜN</b></div>
                         <div class="project-body"><div class="project-topline"><span data-i18n="project_product">Ürün projesi</span><span>REACT · TS · TEST</span></div><h3 data-i18n="project_5_title">K2 EnerjiPro</h3><p data-i18n="project_5_desc">Elektrik perakende satış tekliflerini, ödeme planlarını, finansmanı ve gerçekleşen sonuçları modüler hesaplama motorlarıyla bir araya getiren enerji uygulaması.</p><ul class="tag-list"><li>React</li><li>TypeScript</li><li>Vitest</li><li>Playwright</li></ul><a class="project-link magnetic" href="https://github.com/thesaidd/k2-enerji-pro" target="_blank" rel="noopener" data-analytics="project"><span data-i18n="view_github">GitHub'da görüntüle</span><i>↗</i></a></div>
                     </article>
 
                     <article class="project-card reveal spotlight-card project-cyan featured-project" data-category="energy ai" data-project>
-                        <div class="project-visual"><span>06</span><div class="forecast-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b>FORECAST / 24H</b></div>
+                        <div class="project-visual"><span>06</span><div class="forecast-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b data-i18n="visual_6">TAHMİN / 24 SAAT</b></div>
                         <div class="project-body"><div class="project-topline"><span data-i18n="project_ml">Makine öğrenmesi</span><span>XGB · GPR · MLFLOW</span></div><h3 data-i18n="project_6_title">EPİAŞ PTF Tahmin MVP</h3><p data-i18n="project_6_desc">Piyasa Takas Fiyatı verisini işleyip XGBoost ve GPR ile 24 saatlik tahmin ve belirsizlik üreten, izleme katmanına sahip uçtan uca MVP.</p><ul class="tag-list"><li>FastAPI</li><li>XGBoost</li><li>TimescaleDB</li><li>MLflow</li></ul><a class="project-link magnetic" href="https://github.com/thesaidd/EPSAS-PTF-Tahmin" target="_blank" rel="noopener" data-analytics="project"><span data-i18n="view_github">GitHub'da görüntüle</span><i>↗</i></a></div>
                     </article>
 
                     <article class="project-card reveal spotlight-card project-pink" data-category="ai software" data-project>
-                        <div class="project-visual"><span>07</span><div class="avatar-mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>3D / TRY-ON</b></div>
+                        <div class="project-visual"><span>07</span><div class="avatar-mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b data-i18n="visual_7">3B / SANAL DENEME</b></div>
                         <div class="project-body"><div class="project-topline"><span data-i18n="project_prototype">Ürün prototipi</span><span>FASTAPI · CELERY · 3D</span></div><h3 data-i18n="project_7_title">3D CHLOthes · Sanal Deneme</h3><p data-i18n="project_7_desc">Kıyafet görsellerini işleyip 3D modele dönüştüren ve avatar üzerinde yapay zekâ destekli sanal deneme akışı sunan asenkron uygulama.</p><ul class="tag-list"><li>FastAPI</li><li>Celery</li><li>PostgreSQL</li><li>Docker</li></ul><a class="project-link magnetic" href="https://github.com/thesaidd/3D-clothes" target="_blank" rel="noopener" data-analytics="project"><span data-i18n="view_github">GitHub'da görüntüle</span><i>↗</i></a></div>
                     </article>
 
                     <article class="project-card reveal spotlight-card project-red" data-category="ai" data-project>
                         <div class="project-visual"><span>08</span><div class="timeseries" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>LSTM / GRU</b></div>
-                        <div class="project-body"><div class="project-topline"><span data-i18n="project_experiment">Deneysel çalışma</span><span>PYTORCH · SERIES</span></div><h3 data-i18n="project_8_title">PyTorch ile MSFT Fiyat Tahmini</h3><p data-i18n="project_8_desc">Aynı kronolojik veri ayrımı üzerinde naive baseline, LSTM ve GRU modellerini karşılaştıran tekrarlanabilir zaman serisi deneyi.</p><ul class="tag-list"><li>PyTorch</li><li>LSTM</li><li>GRU</li><li>Time Series</li></ul><a class="project-link magnetic" href="https://github.com/thesaidd/Microsoft_internship_stock-price-prediction-pytorch" target="_blank" rel="noopener" data-analytics="project"><span data-i18n="view_github">GitHub'da görüntüle</span><i>↗</i></a></div>
+                        <div class="project-body"><div class="project-topline"><span data-i18n="project_experiment">Deneysel çalışma</span><span data-i18n="stack_series">PYTORCH · ZAMAN SERİSİ</span></div><h3 data-i18n="project_8_title">PyTorch ile MSFT Fiyat Tahmini</h3><p data-i18n="project_8_desc">Aynı kronolojik veri ayrımı üzerinde naive baseline, LSTM ve GRU modellerini karşılaştıran tekrarlanabilir zaman serisi deneyi.</p><ul class="tag-list"><li>PyTorch</li><li>LSTM</li><li>GRU</li><li data-i18n="tag_ts">Zaman Serisi</li></ul><a class="project-link magnetic" href="https://github.com/thesaidd/Microsoft_internship_stock-price-prediction-pytorch" target="_blank" rel="noopener" data-analytics="project"><span data-i18n="view_github">GitHub'da görüntüle</span><i>↗</i></a></div>
                     </article>
                 </div>
 
@@ -677,7 +677,7 @@
                         <p class="eyebrow" data-i18n="games_label">Oyun arşivi</p>
                         <h2 id="games-title" data-i18n="games_title">Oyunlar</h2>
                     </div>
-                    <p class="section-aside">WEB GAMES<br>REAL-TIME 3D<br>PLAY IN BROWSER</p>
+                    <p class="section-aside"><span data-i18n="aside_games_1">WEB OYUNLARI</span><br><span data-i18n="aside_games_2">GERÇEK ZAMANLI 3B</span><br><span data-i18n="aside_games_3">TARAYICIDA OYNA</span></p>
                 </div>
 
                 <div class="games-intro reveal">
@@ -696,7 +696,7 @@
                             <div class="game-topline"><span data-i18n="game_1_type">Araba yarışı</span><span>WEBGL · THREE.JS</span></div>
                             <h3>Gece Hattı</h3>
                             <p data-i18n="game_1_desc">İstanbul gecesinde neon ışıklı bir yarış. Rakiplere karşı turlar, drift ve zamana karşı sürüş; tamamı tarayıcıda gerçek zamanlı 3B olarak çalışıyor.</p>
-                            <ul class="tag-list"><li>Three.js</li><li>WebGL</li><li>Vite</li><li>Game Loop</li></ul>
+                            <ul class="tag-list"><li>Three.js</li><li>WebGL</li><li>Vite</li><li data-i18n="tag_loop">Oyun Döngüsü</li></ul>
                             <div class="game-actions">
                                 <a class="button button-primary magnetic" href="https://yusufsaitsakoglu.com.tr/car_race/" target="_blank" rel="noopener" data-analytics="game"><span data-i18n="games_play_now">Oyunu başlat</span><i>↗</i></a>
                             </div>
@@ -710,7 +710,7 @@
                             <span class="game-cta game-cta-soon"><b data-i18n="games_soon_badge">Yapım aşamasında</b></span>
                         </div>
                         <div class="game-info">
-                            <div class="game-topline"><span data-i18n="games_soon_type">Sıradaki</span><span>IN PROGRESS</span></div>
+                            <div class="game-topline"><span data-i18n="games_soon_type">Sıradaki</span><span data-i18n="games_soon_state">DEVAM EDİYOR</span></div>
                             <h3 data-i18n="games_soon_title">Yeni oyun yolda</h3>
                             <p data-i18n="games_soon_desc">Üzerinde çalıştığım bir sonraki oyun burada yayına girecek. Fikirleriniz varsa iletişim bölümünden yazabilirsiniz.</p>
                             <div class="game-actions">
@@ -740,7 +740,7 @@
         <section class="contact-section" id="contact">
             <div class="contact-aura" aria-hidden="true"></div>
             <div class="shell contact-layout">
-                <div class="contact-index reveal"><span>06 / CONTACT</span><i></i></div>
+                <div class="contact-index reveal"><span data-i18n="contact_code">06 / İLETİŞİM</span><i></i></div>
                 <div class="contact-main reveal">
                     <p class="eyebrow" data-i18n="contact_label">İletişim</p>
                     <h2 data-i18n="contact_title">Birlikte çalışmak için konuşalım.</h2>
@@ -757,7 +757,7 @@
     <footer class="site-footer">
         <div class="shell footer-inner">
             <p>© <span id="current-year">2026</span> Yusuf Sait Sakoğlu</p>
-            <p>DESIGNED WITH CURIOSITY · BUILT WITH CODE</p>
+            <p data-i18n="footer_motto">MERAKLA TASARLANDI · KODLA İNŞA EDİLDİ</p>
             <a class="magnetic" href="#top"><span data-i18n="back_top">Yukarı dön</span> ↑</a>
         </div>
     </footer>

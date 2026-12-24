@@ -44,7 +44,8 @@
             lab_tab_uav: "Tulpar İHA", lab_tab_globe: "Dünya", lab_tab_net: "Sinir ağı",
             lab_tool_wire: "Tel kafes", lab_tool_explode: "Parçala", lab_tool_spin: "Oto-dönüş",
             lab_tool_arcs: "Bağlantılar", lab_tool_train: "Eğit",
-            lab_loss: "hata", lab_part_cam: "Kamera",
+            lab_loss: "hata", lab_city_kayseri: "KAYSERİ · TR", lab_city_london: "LONDRA · EN", lab_city_berlin: "BERLİN · DE",
+            lab_part_cam: "Kamera",
             lab_fallback: "Bu cihazda 3D (WebGL) kullanılamıyor."
         },
         en: {
@@ -54,7 +55,8 @@
             lab_tab_uav: "Tulpar UAV", lab_tab_globe: "Globe", lab_tab_net: "Neural net",
             lab_tool_wire: "Wireframe", lab_tool_explode: "Explode", lab_tool_spin: "Auto-spin",
             lab_tool_arcs: "Links", lab_tool_train: "Train",
-            lab_loss: "loss", lab_part_cam: "Camera",
+            lab_loss: "loss", lab_city_kayseri: "KAYSERI · TR", lab_city_london: "LONDON · EN", lab_city_berlin: "BERLIN · DE",
+            lab_part_cam: "Camera",
             lab_fallback: "3D (WebGL) isn't available on this device."
         },
         de: {
@@ -64,7 +66,8 @@
             lab_tab_uav: "Tulpar-UAV", lab_tab_globe: "Globus", lab_tab_net: "Neuronales Netz",
             lab_tool_wire: "Drahtgitter", lab_tool_explode: "Zerlegen", lab_tool_spin: "Auto-Drehung",
             lab_tool_arcs: "Verbindungen", lab_tool_train: "Trainieren",
-            lab_loss: "Loss", lab_part_cam: "Kamera",
+            lab_loss: "Loss", lab_city_kayseri: "KAYSERI · TR", lab_city_london: "LONDON · EN", lab_city_berlin: "BERLIN · DE",
+            lab_part_cam: "Kamera",
             lab_fallback: "3D (WebGL) ist auf diesem Gerät nicht verfügbar."
         }
     };
@@ -73,17 +76,17 @@
     const MODELS = {
         tr: {
             uav: {
-                kicker: "MODEL 01 · TULPAR UAV", title: "Tulpar İHA",
+                kicker: "MODEL 01 · TULPAR İHA", title: "Tulpar İHA",
                 desc: "Sabit kanatlı bir İHA'nın sadeleştirilmiş modeli. Parçala düğmesiyle algılama ve haberleşme donanımını tek tek incele.",
                 specs: ["Algılama: GNSS + gerçek zamanlı görüntü", "Uçuş: PX4 · ROS 2 · Gazebo simülasyonu", "Haberleşme: LoRa / GSM"]
             },
             globe: {
-                kicker: "MODEL 02 · GLOBE", title: "Kayseri'den dünyaya",
+                kicker: "MODEL 02 · KÜRE", title: "Kayseri'den dünyaya",
                 desc: "Noktalarla çizilmiş bir dünya. Bu site Türkçe, İngilizce ve Almanca yayında; yaylar Kayseri'yi bu dillerin konuşulduğu merkezlere bağlıyor.",
-                specs: ["TR · Kayseri · 38.72° K, 35.48° D", "EN · Londra", "DE · Berlin"]
+                specs: ["TR · Kayseri · 38,72° K, 35,48° D", "EN · Londra", "DE · Berlin"]
             },
             net: {
-                kicker: "MODEL 03 · NEURAL NET", title: "Sinir ağı",
+                kicker: "MODEL 03 · SİNİR AĞI", title: "Sinir ağı",
                 desc: "Girdiden çıktıya akan sinyalleri izle. Eğit düğmesi öğrenmeyi hızlandırır ve hata değerini düşürür.",
                 specs: ["Görü: RT-DETR ile nesne tespiti", "Zaman serisi: LSTM · GRU", "Tablo verisi: XGBoost · GPR"]
             }
@@ -512,9 +515,9 @@
 
         // Yer işaretleri ve yaylar
         const cities = {
-            kayseri: { lat: 38.72, lon: 35.48, color: "yellow", label: "KAYSERİ · TR", size: 0.085, side: "right" },
-            london: { lat: 51.5, lon: -0.12, color: "pink", label: "LONDON · EN", size: 0.06, side: "left" },
-            berlin: { lat: 52.52, lon: 13.4, color: "violet", label: "BERLIN · DE", size: 0.06, side: "right" }
+            kayseri: { lat: 38.72, lon: 35.48, color: "yellow", label: "lab_city_kayseri", size: 0.085, side: "right" },
+            london: { lat: 51.5, lon: -0.12, color: "pink", label: "lab_city_london", size: 0.06, side: "left" },
+            berlin: { lat: 52.52, lon: 13.4, color: "violet", label: "lab_city_berlin", size: 0.06, side: "right" }
         };
         const markers = [];
         const arcs = new THREE.Group();
@@ -1014,7 +1017,7 @@
                 chip.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)${chip.el.dataset.side === "left" ? " translateX(-100%)" : ""}`;
             });
             lossChip.style.opacity = state.mode === "net" && state.appear > 0.6 ? "1" : "0";
-            if (state.mode === "net") lossChip.textContent = `${t("lab_loss")} ${net.state.loss.toFixed(3)}`;
+            if (state.mode === "net") lossChip.textContent = `${t("lab_loss")} ${formatNumber(net.state.loss, 3)}`;
         };
 
         stage.onResize = () => {

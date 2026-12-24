@@ -67,7 +67,7 @@
             g_quiz_t1_d: "Çoğunu yakaladın. Bir tur daha, tam skoru yakalayabilirsin.",
             g_quiz_t2_d: "Rozeti kaptın. Artık gerçekten tanışmış sayılırız.",
             g_stat_correct: "Doğru", g_stat_wrong: "Yanlış",
-            g_dossier: "Profil dosyası", g_dossier_hint: "Oyunda istasyonları ziyaret ettikçe açılır.", g_locked: "Kilitli",
+            g_dossier: "Profil dosyası", g_dossier_hint: "Oyunda istasyonları ziyaret ettikçe açılır.", g_locked: "Kilitli", g_st: "İST", g_cls_uav: "İHA", g_cls_bird: "kuş", g_cls_balloon: "balon",
             g_badges: "Rozetler",
             g_badge_pilot: "Pilot", g_badge_pilot_d: "Altı istasyonu da ziyaret et.",
             g_badge_scout: "Gözcü", g_badge_scout_d: "Tespit'te F1 ≥ %80 yap.",
@@ -132,7 +132,7 @@
             g_quiz_t1_d: "You caught most of it. One more round and you could get a perfect score.",
             g_quiz_t2_d: "Badge earned. We can call this properly introduced.",
             g_stat_correct: "Correct", g_stat_wrong: "Wrong",
-            g_dossier: "Profile file", g_dossier_hint: "Unlocks as you visit stations in the game.", g_locked: "Locked",
+            g_dossier: "Profile file", g_dossier_hint: "Unlocks as you visit stations in the game.", g_locked: "Locked", g_st: "ST", g_cls_uav: "UAV", g_cls_bird: "bird", g_cls_balloon: "balloon",
             g_badges: "Badges",
             g_badge_pilot: "Pilot", g_badge_pilot_d: "Visit all six stations.",
             g_badge_scout: "Scout", g_badge_scout_d: "Reach F1 ≥ 80% in Detect.",
@@ -197,7 +197,7 @@
             g_quiz_t1_d: "Das meiste hast du erwischt. Noch eine Runde, dann klappt die volle Punktzahl.",
             g_quiz_t2_d: "Abzeichen verdient. Jetzt sind wir wirklich miteinander bekannt.",
             g_stat_correct: "Richtig", g_stat_wrong: "Falsch",
-            g_dossier: "Profilakte", g_dossier_hint: "Wird beim Besuchen der Stationen im Spiel freigeschaltet.", g_locked: "Gesperrt",
+            g_dossier: "Profilakte", g_dossier_hint: "Wird beim Besuchen der Stationen im Spiel freigeschaltet.", g_locked: "Gesperrt", g_st: "ST", g_cls_uav: "UAV", g_cls_bird: "Vogel", g_cls_balloon: "Ballon",
             g_badges: "Abzeichen",
             g_badge_pilot: "Pilot", g_badge_pilot_d: "Besuche alle sechs Stationen.",
             g_badge_scout: "Späher", g_badge_scout_d: "Erreiche F1 ≥ 80 % bei Erkennen.",
@@ -1521,7 +1521,7 @@
             ctx.fillStyle = accent;
             ctx.font = '700 12px monospace';
             ctx.textAlign = "center";
-            ctx.fillText(`ST ${pad(this.stage + 1)}`, x, 22);
+            ctx.fillText(`${t("g_st")} ${pad(this.stage + 1)}`, x, 22);
             ctx.restore();
         }
 
@@ -1804,7 +1804,7 @@
                 this.tp += 1;
                 this.combo += 1;
                 this.score += 10 + Math.min(this.combo, 5) * 2;
-                this.marks.push({ x: best.x, y: best.y, w: box * 2.2, h: box * 1.7, life: 0.7, ok: true, label: `uav ${(0.86 + Math.random() * 0.13).toFixed(2)}` });
+                this.marks.push({ x: best.x, y: best.y, w: box * 2.2, h: box * 1.7, life: 0.7, ok: true, label: `${t("g_cls_uav")} ${formatNumber(0.86 + Math.random() * 0.13, 2)}` });
                 this.popups.push({ x: best.x, y: best.y - box - 10, text: `+${10 + Math.min(this.combo, 5) * 2}`, color: palette.green, life: 0.9, max: 0.9 });
                 this.rings.push({ x: best.x, y: best.y, color: palette.green, life: 0.5, max: 0.5 });
                 sfx.good();
@@ -1813,7 +1813,7 @@
                 this.combo = 0;
                 this.score = Math.max(0, this.score - 5);
                 this.flash = 1;
-                this.marks.push({ x: best.x, y: best.y, w: box * 2, h: box * 2, life: 0.7, ok: false, label: `${best.kind} ✕` });
+                this.marks.push({ x: best.x, y: best.y, w: box * 2, h: box * 2, life: 0.7, ok: false, label: `${t(`g_cls_${best.kind}`)} ✕` });
                 this.popups.push({ x: best.x, y: best.y - box - 10, text: "−5", color: palette.red, life: 0.9, max: 0.9 });
                 this.rings.push({ x: best.x, y: best.y, color: palette.red, life: 0.5, max: 0.5 });
                 sfx.bad();
@@ -1834,7 +1834,7 @@
             if (record) save.best.detect = total;
             if (win) save.badges.scout = 1;
             persist();
-            const pct = (v) => `${Math.round(v * 100)}%`;
+            const pct = (v) => () => formatNumber(v, 0, "percent");
             this.endItems = [
                 ["g_stat_score", total, record],
                 ["g_tp", tp, tp >= 12],
@@ -2280,7 +2280,7 @@
             const dt = document.createElement("dt");
             const dd = document.createElement("dd");
             dt.textContent = t(key);
-            dd.textContent = value;
+            dd.textContent = typeof value === "function" ? value() : value;
             row.append(dt, dd);
             list.append(row);
         });
