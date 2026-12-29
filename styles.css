@@ -1830,6 +1830,60 @@ html:not([lang="tr"]) .timeseries::before { content: "BASELINE / LSTM / GRU"; }
     50% { transform: translateX(-28%); }
 }
 
+/* Lapa Lapa kapağı: oyunun içinden bir kare, önünde iki katman kar. */
+.game-art-snow {
+    overflow: hidden;
+}
+
+.game-art-snow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.game-art-snow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 9, 15, 0.55), transparent 36%);
+}
+
+.game-art-snow i {
+    --tile: 132px;
+    position: absolute;
+    z-index: 1;
+    inset: calc(var(--tile) * -1) 0 0;
+    background:
+        radial-gradient(circle at 22% 28%, #fff 1.4px, transparent 2.1px),
+        radial-gradient(circle at 71% 64%, #fff 1.1px, transparent 1.8px),
+        radial-gradient(circle at 46% 91%, #fff 0.8px, transparent 1.5px);
+    background-size: 149px var(--tile);
+    opacity: 0.75;
+    animation: game-snow-fall 6.5s linear infinite;
+}
+
+.game-art-snow i + i {
+    --tile: 87px;
+    background-size: 101px var(--tile);
+    opacity: 0.4;
+    animation-duration: 8s;
+}
+
+@keyframes game-snow-fall {
+    to { transform: translate3d(0, var(--tile), 0); }
+}
+
+.game-cover:has(.game-art-snow) .game-index {
+    color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .game-cover:hover .game-art-snow img {
+        transform: scale(1.045);
+    }
+}
+
 /* Sıradaki oyun kartı */
 .game-card-soon {
     --game-color: var(--muted);
